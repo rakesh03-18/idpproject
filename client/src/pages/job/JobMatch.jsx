@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { BackLink, Card, ErrorBox, Field } from "../../components/UI.jsx";
-import { postJSON, safeJsonParse, uploadResume } from "../../lib/api.js";
+import { postJSON, uploadResume } from "../../lib/api.js";
 import { saveResults } from "../../lib/resultsStore.js";
+import { Sparkles } from "lucide-react";
 
 export function JobMatch() {
   const navigate = useNavigate();
   const [location, setLocation] = useState("");
   const [resumeFile, setResumeFile] = useState(null);
-  const [query, setQuery] = useState("");
+  const [skills, setSkills] = useState("");
+  const [enableRemote, setEnableRemote] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -17,41 +19,43 @@ export function JobMatch() {
     setError("");
     setLoading(true);
     try {
-      if (!resumeFile) throw new Error("Please upload a resume (PDF or text).");
-      const loc = location.trim();
-      const text = await uploadResume(resumeFile);
+      if (!resumeFile) {
+        throw new Error("Please upload a resume file (PDF or text) to begin.");
+      }
+      if (!location.trim()) {
+        throw new Error("Please enter your preferred location.");
+      }
 
-      const insights = await postJSON("/api/groq/resume-insights", { resumeText: text });
-      const insightsRaw = insights.content || "";
+      // Parse the resume to text first
+      const resumeText = await uploadResume(resumeFile);
 
-      let parsed = safeJsonParse(insightsRaw);
-      const roles = parsed?.roles;
-      const skills = parsed?.top_skills;
-      const autoQuery =
-        Array.isArray(roles) && roles[0]
-          ? `${roles[0]}${Array.isArray(skills) && skills[0] ? ` ${skills[0]}` : ""}`.trim()
-          : "software engineer";
+      // Perform matching search and analysis
+      const data = await postJSON("/api/job-detector/search", {
+        resumeText,
+        additionalSkills: skills.trim(),
+        preferredLocation: location.trim(),
+        enableRemote,
+      });
 
-      const q = (query || autoQuery).trim();
-      if (!q) throw new Error("Query is required.");
-
-      const data = await postJSON("/api/search/jobs", { location: loc, query: q });
-      const items = data.items || [];
-      if (!items.length) {
-        setError("No jobs found for this query/location. Try another city or search query.");
-        return;
+      if (!data.success) {
+        throw new Error(data.error || "Search failed");
       }
 
       saveResults("jobs", {
-        items,
-        meta: { location: loc, query: q },
-        insightsRaw,
-        resumePreview: text.slice(0, 1200),
-        resumeTruncated: text.length > 1200,
+        resume: data.resume,
+        jobs: data.jobs || [],
+        internships: data.internships || [],
+        debug: data.debug,
+        meta: {
+          location: location.trim(),
+          skills: skills.trim(),
+          enableRemote,
+        },
       });
+
       navigate("/job/match/results");
     } catch (err) {
-      setError(err.message || "Failed");
+      setError(err.message || "An error occurred during matching.");
     } finally {
       setLoading(false);
     }
@@ -60,40 +64,71 @@ export function JobMatch() {
   return (
     <div>
       <div className="sectionTitle">
-        <h2>Job Match</h2>
-        <span className="pill">Resume → Groq insights → JSearch jobs</span>
+        <h2>AI Job Detector</h2>
+        <span className="pill">Adzuna + JSearch + SerpAPI</span>
       </div>
       <BackLink to="/job" label="Back to Job Helper" />
 
-      <Card title="Upload resume and find jobs" desc="Matching jobs open on a dedicated results page.">
+      <Card
+        title="Find matching jobs & internships"
+        desc="Upload your resume, set preferred location, and the system automatically determines roles, retrieves listings, scores match fit, and maps skill gaps."
+      >
         <form onSubmit={onRun}>
-          <Field label="Location">
-            <input
-              className="input"
-              value={location}
-              onChange={(e) => setLocation(e.target.value)}
-              placeholder="Bengaluru, India"
-            />
-          </Field>
-          <Field label="Resume (PDF preferred)">
+          <Field label="Resume (PDF or text - Required)">
             <input
               className="input"
               type="file"
               accept=".pdf,.txt"
               onChange={(e) => setResumeFile(e.target.files?.[0] || null)}
+              required
             />
           </Field>
-          <Field label="Search query (optional)">
+          
+          <Field label="Skills (Optional - Comma separated for additional skills)">
             <input
               className="input"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="ex: data analyst python (auto-filled from resume if empty)"
+              value={skills}
+              onChange={(e) => setSkills(e.target.value)}
+              placeholder="e.g. Docker, AWS, Kubernetes"
             />
           </Field>
-          <div className="row" style={{ marginTop: 14 }}>
-            <button className="btnGreen" disabled={!location || !resumeFile || loading} type="submit">
-              {loading ? "Working..." : "Get jobs"}
+          
+          <Field label="Preferred Location (Required)">
+            <input
+              className="input"
+              value={location}
+              onChange={(e) => setLocation(e.target.value)}
+              placeholder="e.g. Bengaluru"
+              required
+            />
+          </Field>
+
+          <div className="row" style={{ marginTop: 16, gap: 8 }}>
+            <input
+              type="checkbox"
+              id="enableRemote"
+              checked={enableRemote}
+              onChange={(e) => setEnableRemote(e.target.checked)}
+              style={{ width: 18, height: 18, cursor: "pointer", accentColor: "var(--color-green, #10b981)" }}
+            />
+            <label htmlFor="enableRemote" style={{ fontSize: 14, fontWeight: "600", cursor: "pointer", color: "var(--text-main)" }}>
+              Enable remote jobs
+            </label>
+          </div>
+
+          <div className="row" style={{ marginTop: 20 }}>
+            <button
+              className="btnGreen"
+              disabled={!location || !resumeFile || loading}
+              type="submit"
+            >
+              {loading ? (
+                <span className="row gap-2">
+                  <Sparkles size={16} className="animate-pulse" /> Matching...
+                </span>
+              ) : (
+                "Get matching opportunities"
+              )}
             </button>
           </div>
         </form>

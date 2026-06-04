@@ -1,0 +1,33 @@
+JOHN DEVELOPER
+Software Engineer
+Bengaluru, India
+
+EXPERIENCE
+Software Engineer at Tech Corp (2022-2024)
+- Developed React applications with Node.js backend
+- Worked with MongoDB and PostgreSQL databases
+- Implemented REST APIs and GraphQL endpoints
+- Location: Bengaluru, India
+
+Software Developer at StartUp Inc (2021-2022)
+- Built web applications using TypeScript
+- Collaborated with cross-functional teams
+- Location: Bengaluru, India
+
+SKILLS
+Programming Languages: JavaScript, Python, Java, TypeScript
+Frontend: React, Vue.js, HTML, CSS, Tailwind CSS
+Backend: Node.js, Express, Django, Flask
+Databases: MongoDB, PostgreSQL, MySQL
+Tools: Git, Docker, AWS, Heroku
+Location Preference: Bengaluru, India
+
+EDUCATION
+B.Tech Computer Science
+Indian Institute of Technology
+Bengaluru, India (2021)
+
+CERTIFICATIONS
+- AWS Solutions Architect Associate
+- React Advanced Patterns
+Location: Remote

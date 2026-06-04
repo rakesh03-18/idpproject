@@ -14,7 +14,7 @@ export function Home() {
             A premium AI career ecosystem for students & professionals.
           </h1>
           <p className="lead">
-            Discover hackathons, internships, jobs, resume intelligence, and next-generation growth tools—inside a futuristic, startup-grade platform.
+            Discover hackathons, career roadmaps, jobs, resume intelligence, and next-generation growth tools—inside a futuristic, startup-grade platform.
           </p>
           <div className="row mt-4">
             <Link className="btnPrimary" to="/student">
@@ -55,10 +55,10 @@ export function Home() {
               </div>
               <div className="surface-panel p-3">
                 <div className="row">
-                  <GraduationCap size={16} className="text-sky-300" />
-                  <div className="text-sm font-bold">Internships</div>
+                  <Sparkles size={16} className="text-sky-300" />
+                  <div className="text-sm font-bold">Career OS</div>
                 </div>
-                <div className="mt-1 text-xs text-[color:var(--text-muted)]">Resume-based</div>
+                <div className="mt-1 text-xs text-[color:var(--text-muted)]">AI Roadmaps & Gaps</div>
               </div>
               <div className="surface-panel p-3">
                 <div className="row">
@@ -89,11 +89,11 @@ export function Home() {
             <span className="pill">For students</span>
           </div>
           <p className="mt-2 text-sm text-[color:var(--text-muted)]">
-            Explore internships, hackathons, and mentor-style AI guidance for learning and growth.
+            Explore custom learning paths, hackathons, and mentor-style AI guidance.
           </p>
           <div className="mt-4 grid gap-2 text-sm text-[color:var(--text-muted)]">
             <div className="row"><Trophy size={16} className="text-amber-300" /> Find Hackathons</div>
-            <div className="row"><GraduationCap size={16} className="text-sky-300" /> Find Internships</div>
+            <div className="row"><Sparkles size={16} className="text-sky-300" /> AI Career OS & Roadmaps</div>
             <div className="row"><Sparkles size={16} className="text-violet-300" /> Student Clone</div>
           </div>
           <div className="row mt-5">

@@ -34,17 +34,17 @@ export function StudentHome() {
         <TiltCard>
           <div className="row justify-between">
             <div className="row">
-              <GraduationCap size={18} className="text-sky-300" />
-              <div className="text-lg font-extrabold tracking-tight">Find Internships</div>
+              <Sparkles size={18} className="text-sky-300" />
+              <div className="text-lg font-extrabold tracking-tight">AI Career Operating System</div>
             </div>
-            <span className="pill">Live</span>
+            <span className="pill">Flagship</span>
           </div>
           <p className="mt-2 text-sm text-[color:var(--text-muted)]">
-            Upload resume → we extract insights → show 10 best internships in your location.
+            Simulate your career path, analyze skill gaps, generate tailored roadmaps, and build startup-grade projects.
           </p>
           <div className="row mt-5">
-            <Link className="btnPrimary" to="/student/internships">
-              Launch Internship Finder
+            <Link className="btnPrimary" to="/student/roadmap">
+              Launch Career OS
             </Link>
           </div>
         </TiltCard>

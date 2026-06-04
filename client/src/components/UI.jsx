@@ -54,6 +54,8 @@ export function ResultsList({ items, emptyLabel }) {
 
           <div className="mt-2 grid gap-1.5">
             <DetailRow icon={Building2} label="Company" value={x.company} />
+            <DetailRow icon={MapPin} label="City" value={x.city} />
+            <DetailRow icon={MapPin} label="Country" value={x.country} />
             <DetailRow icon={MapPin} label="Location" value={x.location} />
             <DetailRow icon={Calendar} label="Posted on" value={x.postedDate} />
             <DetailRow icon={Clock} label="Apply by" value={x.applyBy} />

@@ -5,7 +5,7 @@ import { Layout } from './components/Layout.jsx'
 import { Home } from './pages/Home.jsx'
 import { StudentHome } from './pages/student/StudentHome.jsx'
 import { Hackathons } from './pages/student/Hackathons.jsx'
-import { Internships } from './pages/student/Internships.jsx'
+import { RoadmapGenerator } from './pages/student/RoadmapGenerator.jsx'
 import { StudentClone } from './pages/student/StudentClone.jsx'
 import { JobHome } from './pages/job/JobHome.jsx'
 import { JobMatch } from './pages/job/JobMatch.jsx'
@@ -34,8 +34,8 @@ function App() {
             <Route path="/student" element={<StudentHome />} />
             <Route path="/student/hackathons" element={<Hackathons />} />
             <Route path="/student/hackathons/results" element={<ResultsPage kind="hackathons" />} />
-            <Route path="/student/internships" element={<Internships />} />
-            <Route path="/student/internships/results" element={<ResultsPage kind="internships" />} />
+            <Route path="/student/roadmap" element={<RoadmapGenerator />} />
+            <Route path="/student/roadmap/results" element={<ResultsPage kind="roadmap" />} />
             <Route path="/student/clone" element={<StudentClone />} />
             <Route path="/student/clone/results" element={<ResultsPage kind="clone" />} />
 

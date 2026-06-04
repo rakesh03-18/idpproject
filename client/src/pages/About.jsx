@@ -41,7 +41,7 @@ export function About() {
           <span className="pill">Job Mode</span>
         </div>
         <p className="mt-3 text-sm text-[color:var(--text-muted)]">
-          Student Mode focuses on hackathons, internships, and a mentor-style student clone. Job
+          Student Mode focuses on hackathons, custom learning roadmaps, and a mentor-style student clone. Job
           Mode focuses on job matching and ATS gap analysis.
         </p>
       </div>

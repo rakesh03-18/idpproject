@@ -1,4 +1,4 @@
-import { Brain, Briefcase, FileSearch, GraduationCap, Trophy } from "lucide-react";
+import { Brain, Briefcase, FileSearch, Sparkles, Trophy } from "lucide-react";
 
 export function Features() {
   return (
@@ -24,11 +24,11 @@ export function Features() {
         </div>
         <div className="card">
           <div className="row">
-            <GraduationCap size={18} className="text-sky-300" />
-            <div className="text-base font-bold">Internships from your resume</div>
+            <Sparkles size={18} className="text-sky-300" />
+            <div className="text-base font-bold">AI Career Operating System</div>
           </div>
           <p className="mt-2 text-sm text-[color:var(--text-muted)]">
-            Upload once—get resume insights and internship matches for your location.
+            Build dependency trees, evaluate skill gaps, forecast salaries, and design custom roadmap plans.
           </p>
         </div>
         <div className="card card-job">
