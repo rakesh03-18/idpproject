@@ -10,7 +10,13 @@ import { buildHackathonFallbacks } from "./services/search/hackathonFallback.js"
 import { searchJobsMany, searchJobs } from "./services/search/searchService.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-dotenv.config({ path: path.join(__dirname, "../.env") });
+const envPath = path.resolve(__dirname, "../.env");
+const envResult = dotenv.config({ path: envPath, override: true });
+if (envResult.error) {
+  console.warn(`Could not load env file at ${envPath}: ${envResult.error.message}`);
+} else {
+  console.log(`Loaded env file: ${envPath}`);
+}
 
 const app = express();
 app.use(cors({ origin: true }));
@@ -22,6 +28,9 @@ const upload = multer({
 });
 
 function requireEnv(name) {
+  if (!process.env[name]) {
+    dotenv.config({ path: envPath, override: true });
+  }
   const v = process.env[name];
   if (!v) throw new Error(`Missing env var: ${name}`);
   return v;
@@ -969,3 +978,4 @@ app.listen(port, () => {
   // eslint-disable-next-line no-console
   console.log(`API listening on http://localhost:${port}`);
 });
+
